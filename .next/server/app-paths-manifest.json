@@ -1,0 +1,12 @@
+{
+  "/page": "app/page.js",
+  "/auth/login/page": "app/auth/login/page.js",
+  "/player/page": "app/player/page.js",
+  "/owner/page": "app/owner/page.js",
+  "/owner/courts/page": "app/owner/courts/page.js",
+  "/owner/bookings/page": "app/owner/bookings/page.js",
+  "/owner/courts/new/page": "app/owner/courts/new/page.js",
+  "/owner/courts/[id]/timeslots/page": "app/owner/courts/[id]/timeslots/page.js",
+  "/player/bookings/page": "app/player/bookings/page.js",
+  "/player/courts/[id]/page": "app/player/courts/[id]/page.js"
+}

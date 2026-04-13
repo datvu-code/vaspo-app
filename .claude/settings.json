@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/owner)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/owner/courts)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/owner/bookings)",
+      "Read(//private/tmp/**)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:3000/player/courts/court-1\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:3000/player/bookings\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:3000/owner/courts/new\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:3000/owner/courts/court-1/timeslots\")"
+    ]
+  }
+}
