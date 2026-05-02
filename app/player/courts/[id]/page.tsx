@@ -79,7 +79,7 @@ export default function CourtDetailPage() {
   const [dayOffset, setDayOffset] = useState(0);
 
   const slots = DEMO_SLOTS.filter((s) => s.date === selectedDay || s.facilityId === court.id);
-  const courtNames = [...new Set(slots.map((s) => s.courtName))];
+  const courtNames = Array.from(new Set(slots.map((s) => s.courtName)));
 
   const handleBook = () => {
     setBooked(true);
