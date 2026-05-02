@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   CheckCircle2, XCircle, AlertCircle, DollarSign,
   Phone, Search, Filter, ChevronDown
@@ -24,6 +25,7 @@ const PAYMENT_CONFIG: Record<PaymentStatus, { label: string; color: string }> = 
 };
 
 export default function OwnerBookingsPage() {
+  const router = useRouter();
   const myCourts = MOCK_COURTS.filter((c) => c.ownerId === 'owner-1');
   const allBookings = MOCK_BOOKINGS.filter((b) => myCourts.some((c) => c.id === b.facilityId));
 
@@ -59,14 +61,14 @@ export default function OwnerBookingsPage() {
   const unpaid = bookings.filter((b) => b.paymentStatus === 'unpaid' && b.status === 'confirmed').length;
 
   return (
-    <div className="p-6 max-w-6xl mx-auto">
+    <div className="p-4 sm:p-6 max-w-6xl mx-auto">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-near-black">Quản lý đặt sân</h1>
         <p className="text-secondary text-sm mt-1">Xác nhận, theo dõi và quản lý thanh toán</p>
       </div>
 
       {/* Quick stats */}
-      <div className="grid grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
         <div className="bg-amber-50 border border-amber-200 rounded-card p-4 flex items-center gap-3">
           <div className="w-10 h-10 bg-amber-100 rounded-btn flex items-center justify-center">
             <AlertCircle size={18} className="text-amber-600" />
@@ -154,7 +156,7 @@ export default function OwnerBookingsPage() {
               const status = STATUS_CONFIG[booking.status];
               const payment = PAYMENT_CONFIG[booking.paymentStatus];
               return (
-                <div key={booking.id} className="px-5 py-4 hover:bg-surface/50 transition-colors">
+                <div key={booking.id} className="px-5 py-4 hover:bg-surface/50 transition-colors cursor-pointer" onClick={() => router.push(`/owner/bookings/${booking.id}`)}>
                   {/* Mobile layout */}
                   <div className="md:hidden space-y-3">
                     <div className="flex items-start justify-between gap-3">
@@ -175,7 +177,7 @@ export default function OwnerBookingsPage() {
                         <span className="text-near-black font-bold">{formatPrice(booking.price)}</span>
                         <span className={`ml-2 text-xs font-medium ${payment.color}`}>{payment.label}</span>
                       </div>
-                      <div className="flex gap-2">
+                      <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
                         {booking.status === 'pending' && (
                           <>
                             <button onClick={() => confirmBooking(booking.id)}
@@ -229,7 +231,7 @@ export default function OwnerBookingsPage() {
                         {status.label}
                       </span>
                     </div>
-                    <div className="col-span-2 flex items-center gap-1.5 flex-wrap">
+                    <div className="col-span-2 flex items-center gap-1.5 flex-wrap" onClick={(e) => e.stopPropagation()}>
                       {booking.status === 'pending' && (
                         <>
                           <button onClick={() => confirmBooking(booking.id)}

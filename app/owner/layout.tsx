@@ -37,7 +37,10 @@ export default function OwnerLayout({ children }: { children: React.ReactNode })
       </div>
 
       {/* Mobile header */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-white border-b border-border-gray px-4 py-3 flex items-center justify-between">
+      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-white border-b border-border-gray px-4 py-3 flex items-center gap-3">
+        <button onClick={() => setMobileOpen(!mobileOpen)} className="text-near-black">
+          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
         <Link href="/owner" className="flex items-center gap-2">
           <div className="w-6 h-6 bg-brand rounded flex items-center justify-center">
             <span className="text-white text-xs font-bold">V</span>
@@ -45,15 +48,12 @@ export default function OwnerLayout({ children }: { children: React.ReactNode })
           <span className="font-bold text-near-black text-sm">vaspo</span>
           <span className="text-secondary text-xs">/ Chủ sân</span>
         </Link>
-        <button onClick={() => setMobileOpen(!mobileOpen)} className="text-near-black">
-          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
       </div>
 
-      {/* Mobile nav drawer */}
+      {/* Mobile nav drawer — slides from left */}
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-40 bg-black/50" onClick={() => setMobileOpen(false)}>
-          <div className="w-64 bg-white h-full shadow-hover" onClick={(e) => e.stopPropagation()}>
+          <div className="absolute left-0 top-0 w-64 bg-white h-full shadow-hover" onClick={(e) => e.stopPropagation()}>
             <div className="px-4 pt-16 pb-4 space-y-1">
               {NAV_ITEMS.map((item) => (
                 <Link key={item.href} href={item.href}

@@ -101,6 +101,7 @@ function ActionDropdown({
   const [open, setOpen] = useState(false);
   const [menuStyle, setMenuStyle] = useState<React.CSSProperties>({});
   const btnRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const isLocking = lockingId === court.id;
 
@@ -120,7 +121,10 @@ function ActionDropdown({
   useEffect(() => {
     if (!open) return;
     const handler = (e: MouseEvent) => {
-      if (btnRef.current && !btnRef.current.contains(e.target as Node)) setOpen(false);
+      const target = e.target as Node;
+      const insideBtn  = btnRef.current?.contains(target);
+      const insideMenu = menuRef.current?.contains(target);
+      if (!insideBtn && !insideMenu) setOpen(false);
     };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
@@ -152,6 +156,7 @@ function ActionDropdown({
 
   const menu = open ? (
     <div
+      ref={menuRef}
       style={menuStyle}
       className="bg-white border border-border-gray rounded-card shadow-lg py-1 overflow-hidden"
     >
@@ -284,7 +289,7 @@ export default function OwnerCourtsPage() {
   const confirmCourt = courts.find((c) => c.id === confirmTarget);
 
   return (
-    <div className="p-6 max-w-6xl mx-auto">
+    <div className="p-4 sm:p-6 max-w-6xl mx-auto">
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-2xl font-bold text-near-black">Quản lý sân</h1>
@@ -298,8 +303,8 @@ export default function OwnerCourtsPage() {
         </Link>
       </div>
 
-      <div className="bg-white rounded-card shadow-card overflow-hidden">
-        <table className="w-full text-sm">
+      <div className="bg-white rounded-card shadow-card overflow-x-auto">
+        <table className="w-full text-sm min-w-[700px]">
           <thead>
             <tr className="border-b border-border-gray bg-surface">
               <th className="text-left text-secondary font-medium px-4 py-3">Tên cơ sở</th>
